@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootFitScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAF9F6"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingTop="18dp"
+    android:paddingBottom="20dp">
+
+    <!-- 1. 에디토리얼 리본 스와이프 헤더 -->
+    <com.example.swatchtag.EditorialHeaderView
+        android:id="@+id/editorialHeader"
+        android:layout_width="match_parent"
+        android:layout_height="52dp" />
+
+    <!-- 2. FIT 본문 컨테이너 -->
+    <LinearLayout
+        android:id="@+id/layoutFitBody"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnToggleOuterRow"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:layout_marginEnd="6dp"
+                android:background="#F2F1EC"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="+ OUTER"
+                android:textColor="#8E8E93"
+                android:textSize="7.5sp" />
+
+            <TextView
+                android:id="@+id/tvCenterRowBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:layout_marginEnd="6dp"
+                android:background="#111111"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="TOP · BOTTOM"
+                android:textColor="#FFFFFF"
+                android:textSize="7.5sp" />
+
+            <TextView
+                android:id="@+id/btnToggleAccRow"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:background="#F2F1EC"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="+ ACC / SHOES"
+                android:textColor="#8E8E93"
+                android:textSize="7.5sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/layoutSliderStack"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/pagerOuter"
+                    android:layout_width="match_parent"
+                    android:layout_height="126dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="105dp"
+                    android:visibility="gone" />
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/pagerTop"
+                    android:layout_width="match_parent"
+                    android:layout_height="126dp"
+                    android:layout_marginTop="-6dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="105dp" />
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/pagerBottom"
+                    android:layout_width="match_parent"
+                    android:layout_height="126dp"
+                    android:layout_marginTop="-6dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="105dp" />
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/pagerAcc"
+                    android:layout_width="match_parent"
+                    android:layout_height="126dp"
+                    android:layout_marginTop="-6dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="105dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+</LinearLayout>

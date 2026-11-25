@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootSpecScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAF9F6"
+    android:paddingTop="18dp"
+    android:paddingBottom="24dp">
+
+    <!-- 1. 에디토리얼 리본 스와이프 헤더 -->
+    <com.example.swatchtag.EditorialHeaderView
+        android:id="@+id/editorialHeader"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_gravity="top" />
+
+    <!-- 2. 중앙 오브제: 패션 작업지시서(Spec Sheet) -->
+    <LinearLayout
+        android:id="@+id/paperSpecSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="24dp"
+        android:background="#FFFFFF"
+        android:elevation="1.5dp"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#111111"
+            android:orientation="vertical"
+            android:padding="0.8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:background="#FFFFFF"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSpecNo"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="10dp"
+                    android:text="NO. SW-10"
+                    android:textColor="#111111"
+                    android:textSize="9sp" />
+
+                <View
+                    android:layout_width="0.8dp"
+                    android:layout_height="match_parent"
+                    android:background="#111111" />
+
+                <EditText
+                    android:id="@+id/etClothMemo"
+                    android:layout_width="147.2dp"
+                    android:layout_height="match_parent"
+                    android:background="@null"
+                    android:gravity="center_vertical"
+                    android:hint="ITEM NAME"
+                    android:paddingHorizontal="10dp"
+                    android:singleLine="true"
+                    android:text=""
+                    android:textColor="#111111"
+                    android:textColorHint="#AEAEB2"
+                    android:textSize="9sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="6dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="CATEGORY"
+                android:textColor="#8E8E93"
+                android:textSize="8sp" />
+
+            <TextView
+                android:layout_width="132dp"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:text="SWATCH SAMPLE"
+                android:textColor="#8E8E93"
+                android:textSize="8sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingEnd="16dp">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:columnCount="2">
+
+                    <TextView
+                        android:id="@+id/btnCatOuter"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_columnWeight="1"
+                        android:layout_marginEnd="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:background="#111111"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="OUTER"
+                        android:textColor="#FFFFFF"
+                        android:textSize="8sp" />
+
+                    <TextView
+                        android:id="@+id/btnCatTop"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_columnWeight="1"
+                        android:layout_marginBottom="5dp"
+                        android:background="#F4F3EF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="TOP"
+                        android:textColor="#8E8E93"
+                        android:textSize="8sp" />
+
+                    <TextView
+                        android:id="@+id/btnCatBottom"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_columnWeight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="#F4F3EF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="BOTTOM"
+                        android:textColor="#8E8E93"
+                        android:textSize="8sp" />
+
+                    <TextView
+                        android:id="@+id/btnCatAcc"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_columnWeight="1"
+                        android:background="#F4F3EF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="ACC"
+                        android:textColor="#8E8E93"
+                        android:textSize="8sp" />
+                </GridLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="TEXTURE"
+                    android:textColor="#8E8E93"
+                    android:textSize="8sp" />
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:columnCount="2">
+
+                    <TextView
+                        android:id="@+id/btnTexCotton"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_columnWeight="1"
+                        android:layout_marginEnd="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:background="#111111"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="COTTON"
+                        android:textColor="#FFFFFF"
+                        android:textSize="8sp" />
+
+                    <TextView
+                        android:id="@+id/btnTexWool"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_columnWeight="1"
+                        android:layout_marginBottom="5dp"
+                        android:background="#F4F3EF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="WOOL"
+                        android:textColor="#8E8E93"
+                        android:textSize="8sp" />
+
+                    <TextView
+                        android:id="@+id/btnTexSuede"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_columnWeight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="#F4F3EF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="SUEDE"
+                        android:textColor="#8E8E93"
+                        android:textSize="8sp" />
+
+                    <TextView
+                        android:id="@+id/btnTexNylon"
+                        android:layout_width="0dp"
+                        android:layout_height="25dp"
+                        android:layout_columnWeight="1"
+                        android:background="#F4F3EF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="LEATHER"
+                        android:textColor="#8E8E93"
+                        android:textSize="8sp" />
+                </GridLayout>
+
+                <EditText
+                    android:id="@+id/tvHandFeelDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:background="#F4F3EF"
+                    android:gravity="center_vertical"
+                    android:hint="MEMO"
+                    android:lineSpacingExtra="2dp"
+                    android:maxLines="2"
+                    android:paddingHorizontal="7dp"
+                    android:text=""
+                    android:textColor="#3A3A3C"
+                    android:textColorHint="#AEAEB2"
+                    android:textSize="8sp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/frameSwatchPreview"
+                android:layout_width="132dp"
+                android:layout_height="match_parent"
+                android:background="#F4F3EF"
+                android:clickable="true"
+                android:focusable="true">
+
+                <com.example.swatchtag.PinkingSwatchView
+                    android:id="@+id/ivFabricSwatch"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_gravity="center"
+                    android:visibility="invisible" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.8dp"
+            android:background="#E5E4DF" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:text="COLORWAY"
+                android:textColor="#111111"
+                android:textSize="8sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutChip1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/colorChip1"
+                    android:layout_width="36dp"
+                    android:layout_height="12dp"
+                    android:background="#F4F3EF" />
+
+                <TextView
+                    android:id="@+id/tvHex1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="-"
+                    android:textColor="#636366"
+                    android:textSize="7.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutChip2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/colorChip2"
+                    android:layout_width="36dp"
+                    android:layout_height="12dp"
+                    android:background="#F4F3EF" />
+
+                <TextView
+                    android:id="@+id/tvHex2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="-"
+                    android:textColor="#636366"
+                    android:textSize="7.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutChip3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/colorChip3"
+                    android:layout_width="36dp"
+                    android:layout_height="12dp"
+                    android:background="#F4F3EF" />
+
+                <TextView
+                    android:id="@+id/tvHex3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="-"
+                    android:textColor="#636366"
+                    android:textSize="7.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnSaveSwatch"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="14dp"
+            android:background="#111111"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="SAVE TO SWATCH BOOK"
+            android:textColor="#FFFFFF"
+            android:textSize="9sp" />
+
+        <LinearLayout
+            android:id="@+id/layoutModalActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnModalDelete"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#F4F3EF"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="DELETE"
+                android:textColor="#B22222"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/btnModalClose"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#F4F3EF"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="CLOSE"
+                android:textColor="#636366"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/btnModalUpdate"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1.3"
+                android:background="#111111"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="SAVE EDIT"
+                android:textColor="#FFFFFF"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnCamera"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="24dp"
+        android:background="@drawable/bg_circle_black"
+        android:elevation="4dp"
+        android:gravity="center"
+        android:text="+"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp" />
+
+</FrameLayout>

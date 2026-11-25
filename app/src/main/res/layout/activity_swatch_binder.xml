@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootBinderScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAF9F6"
+    android:paddingTop="18dp"
+    android:paddingBottom="24dp">
+
+    <!-- 1. 에디토리얼 리본 스와이프 헤더 -->
+    <com.example.swatchtag.EditorialHeaderView
+        android:id="@+id/editorialHeader"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_gravity="top" />
+
+    <!-- 2. 중앙 오브제: 실물 원단 샘플북 페이지 -->
+    <LinearLayout
+        android:id="@+id/binderBookPage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="24dp"
+        android:background="#FFFFFF"
+        android:elevation="1.5dp"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="match_parent"
+            android:background="#F2F1EC" />
+
+        <View
+            android:layout_width="0.8dp"
+            android:layout_height="match_parent"
+            android:background="#E5E4DF" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ARCHIVE COLLECTION"
+                android:textColor="#111111"
+                android:textSize="9.5sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutBinderFilter"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnFilterAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="16dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="ALL"
+                    android:textColor="#111111"
+                    android:textSize="9sp" />
+
+                <TextView
+                    android:id="@+id/btnFilterOuter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="16dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="OUTER"
+                    android:textColor="#999999"
+                    android:textSize="9sp" />
+
+                <TextView
+                    android:id="@+id/btnFilterTop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="16dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="TOP"
+                    android:textColor="#999999"
+                    android:textSize="9sp" />
+
+                <TextView
+                    android:id="@+id/btnFilterBottom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="16dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="BOTTOM"
+                    android:textColor="#999999"
+                    android:textSize="9sp" />
+
+                <TextView
+                    android:id="@+id/btnFilterAcc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="ACC"
+                    android:textColor="#999999"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.8dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="18dp"
+                android:background="#111111" />
+
+            <GridLayout
+                android:id="@+id/gridSwatchBook"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="3"
+                android:rowCount="3" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="10dp"
+                android:background="#E5E4DF" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="24dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSwatchCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="start|center_vertical"
+                    android:text="09 SWATCHES · ALL"
+                    android:textColor="#8E8E93"
+                    android:textSize="7.5sp" />
+
+                <LinearLayout
+                    android:id="@+id/layoutPagination"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnPrevPage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="#F4F3EF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="&lt; PREV"
+                        android:textColor="#111111"
+                        android:textSize="7.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvPageIndicator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:text="01 / 01"
+                        android:textColor="#111111"
+                        android:textSize="7.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnNextPage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="#F4F3EF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="NEXT &gt;"
+                        android:textColor="#111111"
+                        android:textSize="7.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>
