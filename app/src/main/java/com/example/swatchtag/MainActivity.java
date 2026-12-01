@@ -16,6 +16,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -127,6 +128,27 @@ public class MainActivity extends AppCompatActivity {
         loadSwatchesFromStorage();
         initMediaLaunchers();
         buildEditorialWorkspace();
+
+        // 상단 상태바 & 하단 네비게이션바 배경색(#FAF9F6) 통일 + 아이콘 검은색 변경
+        int bgCream = Color.parseColor("#FAF9F6");
+        getWindow().setStatusBarColor(bgCream);
+        getWindow().setNavigationBarColor(bgCream);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            android.view.WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                int lightBars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                controller.setSystemBarsAppearance(lightBars, lightBars);
+            }
+        } else {
+            int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            getWindow().getDecorView().setSystemUiVisibility(flags);
+        }
+
         showSplashWithDepthTransition();
     }
 
@@ -138,12 +160,12 @@ public class MainActivity extends AppCompatActivity {
         masterRoot.setBackgroundColor(Color.parseColor("#FAF9F6"));
         masterRoot.setClipChildren(false);
         masterRoot.setClipToPadding(false);
-        masterRoot.setPadding(0, (int) (18 * density), 0, 0);
+        masterRoot.setPadding(0, (int) (2 * density), 0, 0);
 
         masterHeader = new EditorialHeaderView(this);
         LinearLayout.LayoutParams headerLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                (int) (60 * density)
+                (int) (52 * density)
         );
         masterHeader.setLayoutParams(headerLp);
         masterRoot.addView(masterHeader);
@@ -367,12 +389,12 @@ public class MainActivity extends AppCompatActivity {
             TextView tv = (TextView) root;
             tv.setTypeface(bankPrinterFont);
             if (tv.getId() != R.id.btnCamera) {
-                float oneSpPx = android.util.TypedValue.applyDimension(
-                        android.util.TypedValue.COMPLEX_UNIT_SP,
+                float oneSpPx = TypedValue.applyDimension(
+                        TypedValue.COMPLEX_UNIT_SP,
                         1f,
                         getResources().getDisplayMetrics()
                 );
-                tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, tv.getTextSize() + oneSpPx);
+                tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, tv.getTextSize() + oneSpPx);
             }
         } else if (root instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) root;
@@ -1382,7 +1404,6 @@ public class MainActivity extends AppCompatActivity {
         pager.post(pager::requestTransform);
     }
 
-    // 양옆 비선택 카드를 탭했을 때도 상단 헤더와 똑같은 460ms 감속 스프링 무게감으로 회전 이동
     private void animatePagerToItemWithWeight(final ViewPager2 pager, int targetPosition) {
         int current = pager.getCurrentItem();
         if (current == targetPosition || pager.isFakeDragging()) return;
@@ -1425,7 +1446,6 @@ public class MainActivity extends AppCompatActivity {
         animator.start();
     }
 
-    // 원단 슬라이더(ViewPager2)에 상단 탭과 동일한 0.68x 드래그 저항 및 손떨림 방지 관성 필터 부여
     private static class ChildRecyclerViewHelper {
         static void applyWeightedSwipePhysics(ViewPager2 pager) {
             View child = pager.getChildAt(0);
@@ -1449,7 +1469,6 @@ public class MainActivity extends AppCompatActivity {
                             case MotionEvent.ACTION_MOVE:
                             case MotionEvent.ACTION_UP:
                             case MotionEvent.ACTION_CANCEL:
-                                // 손가락 이동 거리에 0.68x 묵직한 저항과 0.75 저역 통과 필터를 걸어 맥아리 없는 흔들림 제거
                                 float weightedTargetX = downX + (event.getX() - downX) * 0.68f;
                                 smoothedX = smoothedX + (weightedTargetX - smoothedX) * 0.75f;
                                 event.setLocation(smoothedX, event.getY());
@@ -1508,7 +1527,7 @@ public class MainActivity extends AppCompatActivity {
             if (bankPrinterFont != null) label.setTypeface(bankPrinterFont);
             label.setTextSize(8.5f);
             label.setTextColor(COLOR_INK_BLACK);
-            label.setPadding(0, (int) (2 * density), 0, 0);
+            label.setPadding(0, (int) (0), 0, 0);
 
             container.addView(swatch);
             container.addView(label);

@@ -82,7 +82,8 @@ public class EditorialHeaderView extends FrameLayout {
             tv.setText(TITLES[i]);
             tv.setTypeface(displayFont, Typeface.BOLD);
             tv.setTextColor(Color.parseColor("#111111"));
-            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32f);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 36f);
+            tv.setIncludeFontPadding(false);
             tv.setSingleLine(true);
             tv.setMaxLines(1);
             tabViews[i] = tv;
@@ -93,7 +94,7 @@ public class EditorialHeaderView extends FrameLayout {
         int dotSize = (int) (4.5f * density);
         FrameLayout.LayoutParams dotLp = new FrameLayout.LayoutParams(dotSize, dotSize);
         dotLp.gravity = Gravity.BOTTOM | Gravity.START;
-        dotLp.bottomMargin = (int) (3f * density);
+        dotLp.bottomMargin = (int) (2f * density);
         dotIndicator.setLayoutParams(dotLp);
         dotIndicator.setBackgroundResource(R.drawable.bg_dot_indicator);
         addView(dotIndicator);
@@ -102,7 +103,7 @@ public class EditorialHeaderView extends FrameLayout {
     }
 
     private void measureStripGeometry() {
-        float gap = 42f * density;
+        float gap = 48f * density;
         float currentX = 0f;
 
         for (int i = 0; i < tabViews.length; i++) {

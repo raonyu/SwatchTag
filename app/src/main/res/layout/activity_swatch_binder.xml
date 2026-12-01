@@ -7,14 +7,12 @@
     android:paddingTop="18dp"
     android:paddingBottom="24dp">
 
-    <!-- 1. 에디토리얼 리본 스와이프 헤더 -->
     <com.example.swatchtag.EditorialHeaderView
         android:id="@+id/editorialHeader"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_gravity="top" />
 
-    <!-- 2. 중앙 오브제: 실물 원단 샘플북 페이지 -->
     <LinearLayout
         android:id="@+id/binderBookPage"
         android:layout_width="match_parent"

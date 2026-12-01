@@ -7,14 +7,12 @@
     android:paddingTop="18dp"
     android:paddingBottom="24dp">
 
-    <!-- 1. 에디토리얼 리본 스와이프 헤더 -->
     <com.example.swatchtag.EditorialHeaderView
         android:id="@+id/editorialHeader"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_gravity="top" />
 
-    <!-- 2. 중앙 오브제: 패션 작업지시서(Spec Sheet) -->
     <LinearLayout
         android:id="@+id/paperSpecSheet"
         android:layout_width="match_parent"
@@ -378,14 +376,14 @@
             android:id="@+id/btnSaveSwatch"
             android:layout_width="match_parent"
             android:layout_height="34dp"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="16dp"
             android:background="#111111"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="SAVE TO SWATCH BOOK"
+            android:text="SAVE"
             android:textColor="#FFFFFF"
-            android:textSize="9sp" />
+            android:textSize="8.5sp" />
 
         <LinearLayout
             android:id="@+id/layoutModalActions"
